@@ -1,684 +1,446 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arafat Ahmad Sheikh | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <style>
-        /* --- General Styling & Variables --- */
-        :root {
-            --primary-color: #61dafb; /* Techy Blue */
-            --secondary-color: #15171c;
-            --background-color: #16181d;
-            --text-color: #e6e6e6;
-            --card-background: #1a1c21;
-            --text-secondary-color: #b0b0b0; /* Lighter grey for secondary text */
-            --header-font: 'Poppins', sans-serif;
-            --body-font: 'Poppins', sans-serif;
-        }
-
-        * {
-            margin: 0;
-            padding: 0; 
-            box-sizing: border-box;
-        }
-
-        html { 
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: var(--body-font);
-            background-color: var(--background-color);
-            color: var(--text-color);
-            line-height: 1.6; 
-        }
-
-        h1, h2, h3 {
-            font-family: var(--header-font);
-            font-weight: 600;
-            /* Fallback for browsers that don't support gradients */
-            color: var(--primary-color); 
-            /* Gradient Text */
-            background: linear-gradient(90deg, #61dafb, #a777e3);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        /* --- Header & Navigation --- */
-        header {
-            position: fixed;
-            width: 100%;
-            top: 0;
-            left: 0;
-            z-index: 1000;
-            background: rgba(40, 44, 52, 0.85);
-            backdrop-filter: blur(10px);
-            padding: 1rem 5%;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        nav .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary-color);
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 2rem;
-        }
-
-        nav a {
-            color: var(--text-color);
-            text-decoration: none;
-            font-size: 1rem;
-            transition: color 0.3s ease;
-        }
-
-        nav a:hover {
-            color: var(--primary-color);
-        }
-
-        /* --- Resume Button --- */
-        nav .resume-btn {
-            border: 1px solid var(--primary-color);
-            padding: 0.4rem 1rem;
-            border-radius: 5px;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        nav .resume-btn:hover {
-            background-color: var(--primary-color);
-            /* Make text color dark on hover to be readable against the light background */
-            color: var(--background-color);
-        }
-
-
-        /* --- Parallax Effect & Sections --- */
-        .parallax {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: white;
-            background-attachment: fixed;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: cover;
-        }
-
-        .parallax::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6); /* Dark overlay */
-        }
-
-        /* --- REPLACE THESE IMAGE URLS --- */
-        .parallax-1 {
-            background-image: url("https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070");
-        }
-        .parallax-2 {
-            min-height: 40vh; /* Shorter parallax section */
-            background-image: url("https://images.unsplash.com/photo-1550439062-609e1531270e?q=80&w=2070");
-        }
-        .parallax-3 {
-            min-height: 60vh;
-            background-image: url("https://images.unsplash.com/photo-1534665482403-a909d0d97c67?q=80&w=2070");
-        }
-        /* -------------------------------- */
-
-        .hero-content, .contact-content, .section-title {
-            z-index: 10;
-        }
-
-        .hero-content h1 {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-        }
-
-        .hero-content p {
-            font-size: 1.5rem;
-            font-family: 'Roboto Mono', monospace;
-        }
-
-        /* --- Typewriter Effect --- */
-        #typewriter-text::after {
-            content: '|';
-            animation: blink 1s step-end infinite;
-            color: var(--primary-color);
-            font-weight: 300;
-        }
-
-        @keyframes blink {
-            50% {
-                opacity: 0;
-            }
-        }
-
-        .content-section, .project-cards-section {
-            padding: 6rem 10%;
-            background-color: var(--background-color);
-        }
-        .project-cards-section {
-            padding-top: 4rem;
-        }
-
-        /* --- Project Cards --- */
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .card img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-        }
-
-        .card {
-            background: var(--card-background);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 8px 30px rgba(97, 218, 251, 0.2);
-        }
-
-        .card-content {
-            padding: 1.5rem;
-        }
-
-        .card-content h3 {
-            margin-bottom: 0.5rem;
-            font-size: 1.4rem;
-        }
-
-        .card-content p {
-            font-size: 0.95rem;
-            color: var(--text-secondary-color);
-            margin-bottom: 1rem;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .tags span {
-            background: rgba(97, 218, 251, 0.1);
-            color: var(--primary-color);
-            padding: 0.3rem 0.7rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-family: 'Roboto Mono', monospace;
-        }
-
-        .project-links {
-            margin-top: 1.5rem;
-            display: flex;
-            gap: 1rem;
-        }
-
-        .project-links a {
-            color: var(--primary-color);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            border: 1px solid var(--primary-color);
-            padding: 0.5rem 1rem;
-            border-radius: 5px;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        .project-links a:hover {
-            background-color: var(--primary-color);
-            color: var(--background-color);
-        }
-
-        /* --- Skills Section --- */
-        .skills-container {
-            display: flex;
-            justify-content: space-around;
-            text-align: center;
-            flex-wrap: wrap;
-            gap: 2rem;
-        }
-
-        .skill-category h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        /* --- Education Section --- */
-        .education-container {
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-        }
-        .education-item {
-            background-color: var(--card-background);
-            padding: 1.5rem;
-            border-radius: 8px;
-            text-align: center;
-            flex-basis: 30%;
-            min-width: 280px;
-        }
-        .education-item h3 {
-            font-size: 1.2rem;
-        }
-        .education-item p {
-            color: #ccc;
-        }
-        .education-item em {
-            color: var(--primary-color);
-            font-style: normal;
-        }
-
-
-        /* --- Contact Section --- */
-        .contact-content .btn {
-            display: inline-block;
-            padding: 0.8rem 2rem;
-            background: var(--primary-color);
-            color: var(--secondary-color);
-            text-decoration: none;
-            border-radius: 5px;
-            margin: 1rem 0.5rem;
-            font-weight: 600;
-            transition: background-color 0.3s ease;
-        }
-
-        .contact-content .btn:hover {
-            background-color: #fff;
-        }
-
-        /* --- Find Me Online Section --- */
-        .social-links-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-            margin-top: 2rem;
-        }
-        .social-link {
-            color: var(--primary-color);
-            text-decoration: none;
-            padding: 1rem 1.2rem;
-            border: 2px solid var(--card-background);
-            border-radius: 10px;
-            transition: all 0.3s ease;
-            text-align: center;
-            min-width: 160px;
-        }
-        .social-link:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary-color);
-            background-color: var(--card-background);
-        }
-        .social-link i {
-            font-size: 1.5rem;
-            display: block;
-            margin-bottom: 0.75rem;
-        }
-
-        /* --- Footer --- */
-        footer {
-            text-align: center;
-            padding: 2rem;
-            background-color: var(--secondary-color);
-        }
-
-        /* --- Animations --- */
-        .hidden {
-            opacity: 0;
-            filter: blur(5px);
-            transform: translateX(-100%);
-            transition: all 1s;
-        }
-
-        .show {
-            opacity: 1;
-            filter: blur(0);
-            transform: translateX(0);
-        }
-
-        /* --- Responsive Design --- */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-            nav ul {
-                display: none; /* Simple hiding for mobile, can be replaced with a hamburger menu */
-            }
-            .content-section, .project-cards-section {
-                padding: 4rem 5%;
-            }
-            .skills-container {
-                flex-direction: column;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arafat Ahmad Sheikh</title>
+<meta name="claude:search" content="A personal portfolio website for a computer science student who builds software, draws and cycles. Visitors scroll through an animated hero, a project index with live and code links, a scroll-driven route graphic, a hostel issue tracker section, and a horizontally scrolling gallery of pencil and ballpoint drawings. Editorial agency-style layout with GSAP scroll animations, warm paper tones and an amber accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain and personal, the way a student would talk about his own stuff.
+   IDEA: an editorial agency site (after Intergest Canada): numbered pages, split-word reveals, pinned scroll scenes.
+   PICTURE: his own drawings, a scroll-driven route for AutoShare, a bicycle that rides with the scroll.
+   COLOUR and TYPE: warm paper, near-black ink, Intergest amber #e4aa67, ballpoint indigo; Inter Tight + Instrument Serif.
+   LAYOUT: full-bleed bands, project index rows, horizontal pinned gallery on desktop, stacked on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f2eee6,#12110f);--bg2:light-dark(#e8e1d4,#1b1a17);--ink:light-dark(#151412,#efe9dd);--mute:light-dark(#5f5a51,#a59f93);--line:light-dark(#d3cbbb,#34312b);--amber:#e4aa67;--amberInk:light-dark(#8a5418,#e9b97f);--pen:light-dark(#2d2b8f,#a3a1f2);--card:light-dark(#fbf9f4,#1f1d1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+h1,h2,h3{margin:0;line-height:1.02;text-wrap:balance;font-weight:600;letter-spacing:-.025em}
+h2{font-size:clamp(36px,5.4vw,64px)}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.num{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.lede{font-size:17.5px;color:var(--mute);max-width:58ch;margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;transition:background .25s,color .25s}
+.btn{box-shadow:0 6px 0 color-mix(in srgb,var(--ink) 55%,#000);transform:translateY(0);transition:background .25s,color .25s,transform .15s,box-shadow .15s}
+.btn:hover{background:var(--amber);color:#151412;transform:translateY(3px);box-shadow:0 3px 0 #9a6a30}
+.btn:active{transform:translateY(6px);box-shadow:0 0 0 #9a6a30}
+.blk{--d:7px;--edge:var(--ink);border:2px solid var(--ink)!important;box-shadow:var(--d) var(--d) 0 var(--edge);transition:transform .18s,box-shadow .18s,background .25s,color .25s}
+.blk:hover{transform:translate(calc(var(--d) * .5),calc(var(--d) * .5));box-shadow:calc(var(--d) * .5) calc(var(--d) * .5) 0 var(--edge)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}.w>span{display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-    <header>
-        <nav>
-            <div class="logo">AAS</div>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="resumeArafatAhmadSheikh.pdf" class="resume-btn" target="_blank">Resume</a></li>
-            </ul>
-        </nav>
-    </header>
+<style>
+.pre{position:fixed;inset:0;z-index:100;background:#121119;color:#efeae0;display:grid;grid-template-rows:1fr auto;padding:max(5vw,16px)}
+.pre svg{width:min(78vw,460px);height:auto;place-self:center;overflow:visible}
+.pre svg path{fill:none;stroke:#cfcbe0;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pre #flame{fill:var(--amber);stroke:none;opacity:0}
+.pre #halo{fill:url(#hg);opacity:0;stroke:none}
+.preBot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.preBot b{font-size:clamp(56px,10vw,128px);font-weight:600;letter-spacing:-.05em;line-height:.85;font-variant-numeric:tabular-nums}
+.preBot span{font:500 clamp(22px,2.4vw,30px)/1.1 Caveat,cursive;color:#a7a3b8;text-align:right}
+.top{position:absolute;inset:0 0 auto;z-index:30;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:14px max(4vw,14px);pointer-events:none}
+.top>*{pointer-events:auto}
+.slip{--blue:#2d2b8f;display:block;text-decoration:none;color:#22201c;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.slip .in{position:relative;display:block;transform:rotate(-2.2deg);transform-origin:left top;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.slip:hover .in{transform:rotate(0deg) scale(1.03)}
+.slip .paper{display:grid;gap:1px;width:262px;padding:16px 18px 12px;background:#fffdf6;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/8px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/8px 100%;box-shadow:inset 0 0 0 5px #fffdf6,inset 0 0 0 6.5px var(--blue)}
+.slip .paper::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 92%,rgba(45,43,143,.06) 0) 0 0/100% 4px;pointer-events:none}
+.slip .row2{display:grid;grid-template-columns:58px 1fr;align-items:baseline;font-size:11.5px;color:#6a645a;border-bottom:1px dotted #b8b1a3;line-height:1.5}
+.slip .row2 b{font:700 20px/1.1 Caveat,cursive;color:var(--blue);white-space:nowrap}
+.slip .tape{position:absolute;z-index:1;top:-9px;left:50%;width:74px;height:20px;transform:translateX(-50%) rotate(4deg);background:color-mix(in srgb,var(--amber) 55%,transparent);clip-path:polygon(3% 0,97% 4%,100% 30%,96% 52%,100% 78%,96% 100%,4% 96%,0 70%,4% 45%,0 20%)}
+@media(max-width:600px){.slip .in{transform:rotate(-2.2deg) scale(.78)}.slip:hover .in{transform:rotate(0) scale(.8)}}
+.menuBtn{position:fixed;top:14px;right:max(4vw,14px);z-index:31;display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 6px 0 18px;border-radius:999px;border:0;background:var(--amber);color:#151412;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 6px 18px -8px rgba(0,0,0,.4)}
+.menuBtn i{width:34px;height:34px;border-radius:50%;background:#151412;display:grid;place-items:center}
+.menuBtn i::before{content:"";width:12px;height:2px;background:var(--amber);box-shadow:0 4px 0 var(--amber)}
+.menu{position:fixed;inset:0;z-index:60;background:var(--amber);color:#151412;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px;padding:clamp(20px,4vw,48px) max(5vw,16px);visibility:hidden;clip-path:inset(0 0 100% 0)}
+.menu ol{list-style:none;margin:0;padding:0;align-self:center}
+.menu li a{display:flex;align-items:baseline;gap:18px;padding:8px 0;font-size:clamp(34px,5.4vw,68px);font-weight:600;letter-spacing:-.03em;text-decoration:none;line-height:1.05;border-bottom:1px solid rgba(21,20,18,.2)}
+.menu li a span{font-size:14px;font-weight:500;opacity:.6}
+.menu li a:hover em{opacity:1}
+.menu aside{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.menu aside p{margin:0;max-width:30ch;font-size:18px}
+.menu .close{align-self:flex-start;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #151412;background:none;font:inherit;font-weight:500;cursor:pointer;color:inherit}
+@media(max-width:760px){.menu{grid-template-columns:1fr;align-content:start}.menu aside{order:-1;flex-direction:row;align-items:center}.menu aside p{display:none}}
+</style>
+<div class="pre" id="pre" aria-hidden="true">
+  <svg viewBox="0 0 400 220">
+    <defs><radialGradient id="hg"><stop offset="0" stop-color="#e4aa67" stop-opacity=".55"/><stop offset="1" stop-color="#e4aa67" stop-opacity="0"/></radialGradient></defs>
+    <circle id="halo" cx="200" cy="118" r="90"/>
+    <path d="M10 28 C 90 18, 170 34, 250 24 S 360 14, 392 30"/><path d="M90 22 L70 4 M150 27 L168 8 M300 20 L318 2 M330 18 L352 34 M60 24 L44 40"/>
+    <path d="M200 26 V58"/><path d="M194 58 a6 6 0 1 1 12 0"/>
+    <path d="M176 64 H224 L214 78 H186 Z"/>
+    <path d="M184 78 L172 156 H228 L216 78"/><path d="M193 84 L189 150 M207 84 L211 150"/>
+    <path id="flame" d="M200 106 C 191 118, 194 131, 200 134 C 206 131, 209 118, 200 106 Z"/>
+    <path d="M166 156 H234 L224 168 H176 Z"/><path d="M188 168 L200 204 L212 168"/>
+  </svg>
+  <div class="preBot"><b id="preN">0</b><span>Arafat Ahmad Sheikh<br>sketching the page…</span></div>
+</div>
+<header class="top">
+  <a class="slip" href="#home" aria-label="Arafat Ahmad Sheikh, CSE, IIT Jodhpur. Back to top"><span class="in"><span class="tape"></span><span class="paper"><span class="row2">Name<b>Arafat Ahmad Sheikh</b></span><span class="row2">Branch<b>CSE</b></span><span class="row2">College<b>IIT Jodhpur</b></span></span></span></a>
+  <button class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu<i></i></button>
+</header>
+<nav class="menu" id="menu" aria-label="Pages">
+  <aside><button class="close" id="menuClose">Close</button><p>The pages, 01 to 06. Or just scroll, that works too.</p></aside>
+  <ol id="menuList"></ol>
+</nav>
 
-    <main>
-        <section id="home" class="parallax parallax-1">
-            <div class="hero-content">
-                <h1>Arafat Ahmad Sheikh</h1>
-                <p id="typewriter-text"></p>
-            </div>
-        </section>
+<style>
+.hero{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:clamp(150px,16vw,190px) max(5vw,16px) 0;position:relative;overflow:hidden}
+.hero h1{position:relative;z-index:1;font-size:clamp(52px,10.5vw,168px);line-height:.92;letter-spacing:-.045em;max-width:12ch}
+.hero h1 em{color:var(--pen);letter-spacing:-.02em}
+.heroRow{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:24px 48px;align-items:end;padding:36px 0 40px;border-bottom:1px solid var(--line)}
+.heroRow p{margin:0;font-size:18px;max-width:44ch}
+.chip{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:var(--mute)}
+.chip b{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px color-mix(in srgb,var(--amber) 30%,transparent)}
+.sun{position:absolute;right:-8vw;top:10vh;width:min(46vw,620px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3c993,var(--amber) 55%,color-mix(in srgb,var(--amber) 40%,var(--bg)));opacity:.9;z-index:-1}
+.blocks{position:absolute;right:max(6vw,20px);top:clamp(300px,40vh,380px);width:360px;height:360px;perspective:1400px;z-index:0;pointer-events:none;transform-origin:right top;scale:.85}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-36deg)}
+.cube{--s:120px;position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d}
+.cube i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;border:2px solid #151412;backface-visibility:hidden}
+.cube .f{background:#fbf9f4;transform:translateZ(calc(var(--s)/2));font:700 30px/1 Caveat,cursive;color:#2d2b8f}
+.cube .b{background:#fbf9f4;transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.cube .r{background:#d9d1c2;transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.cube .l{background:#d9d1c2;transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.cube .t{background:var(--amber);transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+.cube .u{background:#b98545;transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+.cube.ink .f,.cube.ink .b{background:#24222b;color:var(--amber)}.cube.ink .r,.cube.ink .l{background:#16151b}.cube.ink .t{background:#3a3846}
+.c1{left:40px;top:200px}.c2{left:170px;top:200px}.c3{left:105px;top:80px}
+.c4{--s:60px;left:270px;top:110px}
+@media(max-width:860px){.blocks{scale:.42;right:3vw;top:70px}.hero{padding-top:240px}}
+@media(max-width:860px){.heroRow{grid-template-columns:1fr}.sun{width:70vw;right:-25vw;top:6vh;opacity:.55}}
+</style>
+<section class="hero" id="home">
+  <div class="sun" id="sun" aria-hidden="true"></div>
+  <div class="blocks" aria-hidden="true"><div class="scene" id="scene">
+    <div class="cube c1"><i class="f">build</i><i class="b"></i><i class="r"></i><i class="l"></i><i class="t"></i><i class="u"></i></div>
+    <div class="cube c2 ink"><i class="f">draw</i><i class="b"></i><i class="r"></i><i class="l"></i><i class="t"></i><i class="u"></i></div>
+    <div class="cube c3"><i class="f">ride</i><i class="b"></i><i class="r"></i><i class="l"></i><i class="t"></i><i class="u"></i></div>
+    <div class="cube c4 ink"><i class="f"></i><i class="b"></i><i class="r"></i><i class="l"></i><i class="t"></i><i class="u"></i></div>
+  </div></div>
+  <h1 class="split">Problems, pencils and <em>long rides.</em></h1>
+  <div class="heroRow">
+    <p>Hi, I'm Arafat. I study computer science at IIT Jodhpur. I like fixing things that annoy me, I draw when I want to switch off, and I go cycling whenever I get the chance.</p>
+    <span class="chip"><b></b>Final-year B.Tech, IIT Jodhpur</span>
+    <a class="btn" href="#work">See my work ↓</a>
+  </div>
+</section>
 
-        <section id="about" class="content-section hidden">
-            <h2>About Me</h2>
-            <p>
-                I am a dedicated and passionate Computer Science and Engineering student at the Indian Institute of Technology, Jodhpur. With a strong foundation in algorithms, data structures, and machine learning, I enjoy building practical solutions to complex problems. My project experience spans web development with the MERN stack and machine learning applications for financial risk detection. I am driven by a desire to learn and apply my skills to create impactful technology.
-            </p>
-        </section>
-        
-        <section id="education" class="content-section hidden">
-            <h2>Education</h2>
-            <div class="education-container"></div>
-        </section>
+<style>
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.three a{padding:30px max(2.4vw,16px);text-decoration:none;display:grid;gap:10px;border-right:1px solid var(--line);position:relative;overflow:hidden}
+.three a:last-child{border-right:0}
+.three a::before{content:"";position:absolute;inset:0;background:var(--amber);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1}
+.three a:hover::before{transform:scaleY(1)}.three a:hover,.three a:hover .num{color:#151412}
+.three b{font-size:clamp(24px,2.4vw,32px);font-weight:600;letter-spacing:-.02em}
+.three span:last-child{color:var(--mute);font-size:15.5px}.three a:hover span:last-child{color:#151412}
+@media(max-width:760px){.three{grid-template-columns:1fr}.three a{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<nav class="three" aria-label="Three ways in">
+  <a href="#work"><span class="num">01</span><b>Things I've built</b><span>Apps for campus, work from my internship, and side projects.</span></a>
+  <a href="#drawings"><span class="num">02</span><b>Drawings</b><span>Pencil and blue ballpoint, usually late at night.</span></a>
+  <a href="#contact"><span class="num">03</span><b>Get in touch</b><span>Email, LinkedIn or GitHub.</span></a>
+</nav>
 
+<style>
+.about{display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,1fr);gap:32px}
+.reveal{font-size:clamp(26px,3.6vw,46px);line-height:1.18;letter-spacing:-.02em;font-weight:500;margin:0}
+.reveal .rw{opacity:.18}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about"><div class="wrap about">
+  <span class="num">About</span>
+  <p class="reveal" id="reveal">Most of what I build starts with something small that bugs me. A ride to the city that costs too much. Hostel complaints that go nowhere. I like working out why it's broken and then fixing it properly. When I'm done with the screen, I pick up a pencil, or I take my cycle out.</p>
+</div></section>
 
-        <section id="projects" class="parallax parallax-2">
-             <h2 class="section-title">Projects</h2>
-        </section>
-        
-        <section class="project-cards-section hidden">
-            <div class="project-grid"></div>
-        </section>
+<style>
+.marq{overflow:hidden;background:var(--ink);color:var(--bg);padding:20px 0;white-space:nowrap;display:flex}
+.marq div{display:flex;gap:44px;padding-right:44px;flex:none;font-size:clamp(22px,3vw,36px);letter-spacing:-.02em}
+.marq i{font-family:"Instrument Serif",serif;color:var(--amber)}
+</style>
+<div class="marq" aria-label="Tools I use" id="marq"></div>
 
-        <section id="skills" class="content-section hidden">
-            <h2>Technical Skills</h2>
-            <div class="skills-container"></div>
-        </section> 
+<style>
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:48px}
+.head .num{grid-column:1/-1}
+@media(max-width:760px){.head{grid-template-columns:1fr}}
+.index{border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:56px minmax(0,1.1fr) minmax(0,1.3fr) 170px;gap:12px 28px;align-items:start;padding:28px 0;border-bottom:1px solid var(--line);position:relative}
+.item::before{content:"";position:absolute;inset:0 -2vw;background:var(--card);opacity:0;transition:opacity .3s;z-index:-1;border-radius:14px}
+.item:hover::before{opacity:1}
+.item h3{font-size:clamp(24px,2.6vw,34px)}
+.item .meta{font-size:13.5px;color:var(--mute);margin-top:8px;display:flex;gap:6px 14px;flex-wrap:wrap}
+.item p{margin:0;color:var(--mute)}
+.links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.links{padding:0 4px 4px 0}.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;text-decoration:none;white-space:nowrap}
+.links a:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.links a.live{background:var(--amber);border-color:var(--amber);color:#151412}
+@media(max-width:860px){.item{grid-template-columns:40px minmax(0,1fr)}.item p,.links{grid-column:2}.links{justify-content:flex-start}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <div class="head"><span class="num">01 / 06 · Things I've built</span>
+    <h2>Built because <em>something bugged me.</em></h2>
+    <p class="lede">A few things I've made, with links where you can try them or read the code.</p></div>
+  <div class="index" id="index"></div>
+</div></section>
 
-        <section id="find-me-online" class="content-section hidden">
-            <h2>Find Me Online</h2>
-            <div class="social-links-container"></div>
-        </section>
+<style>
+#journey{background:var(--bg2)}
+.route{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.map{--d:10px;position:relative;aspect-ratio:16/10;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.place{position:absolute;font-size:14px;line-height:1.3;background:var(--bg);padding:8px 12px;border-radius:10px;border:1px solid var(--line)}
+.place b{display:block;font-size:16px}
+.km{font-size:clamp(64px,10vw,140px);font-weight:600;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.km em{color:var(--amberInk);font-size:.4em;letter-spacing:0}
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:baseline}
+.steps li span{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.route{grid-template-columns:1fr}}
+</style>
+<section class="band" id="journey"><div class="wrap">
+  <div class="head"><span class="num">02 / 06 · AutoShare</span>
+    <h2>The 26 km ride, <em>split three ways.</em></h2>
+    <p class="lede">Campus is about 26 km from Jodhpur city, and taking an auto alone gets expensive. People were already finding ride partners on WhatsApp groups. AutoShare gave that a proper home, and 200+ students signed up.</p></div>
+  <div class="route" id="routeWrap">
+    <div class="map blk">
+      <svg viewBox="0 0 800 500" aria-hidden="true">
+        <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="var(--line)"/></pattern></defs>
+        <rect width="800" height="500" fill="url(#grid)" opacity=".6"/>
+        <path d="M140 320 C 260 320, 260 250, 380 240 S 560 130, 690 110" fill="none" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>
+        <path id="road" d="M140 320 C 260 320, 260 250, 380 240 S 560 130, 690 110" fill="none" stroke="var(--amber)" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="140" cy="320" r="12" fill="var(--pen)"/><circle cx="690" cy="110" r="12" fill="var(--ink)"/>
+        <g id="auto" transform="translate(140 320)"><g transform="translate(0 -14)"><rect x="-18" y="-13" width="36" height="22" rx="7" fill="#f2c230" stroke="#151412" stroke-width="2"/><rect x="-10" y="-9" width="14" height="9" rx="2" fill="#151412" opacity=".75"/><circle cx="-10" cy="11" r="5" fill="#151412"/><circle cx="12" cy="11" r="5" fill="#151412"/></g></g>
+      </svg>
+      <div class="place" style="left:3%;bottom:5%"><b>IIT Jodhpur</b>Karwar</div>
+      <div class="place" style="right:3%;top:5%;text-align:right"><b>Jodhpur city</b>station, markets</div>
+    </div>
+    <div>
+      <div class="km"><span id="kmN">26</span><em> km</em></div>
+      <ol class="steps">
+        <li><span>01</span><div>Post a ride or join one that's already leaving.</div></li>
+        <li><span>02</span><div>Seat counts update live, so an auto doesn't get overbooked.</div></li>
+        <li><span>03</span><div>Rides open, fill up and close on their own.</div></li>
+      </ol>
+      <p style="margin-top:24px"><a class="btn" href="https://autoshare-vru5.onrender.com" target="_blank" rel="noopener">Try AutoShare ↗</a></p>
+    </div>
+  </div>
+</div></section>
 
-        <section id="contact" class="parallax parallax-3">
-            <div class="contact-content hidden">
-                <h2>Get In Touch</h2>
-                <p>Feel free to reach out for collaborations or just a friendly chat!</p>
-                <a href="mailto:arafatahmadsheikh@gmail.com" class="btn">Email Me</a>
-                <a href="https://www.linkedin.com/in/Arafat-Ahmad-Sheikh" target="_blank" class="btn">LinkedIn</a>
-            </div>
-        </section>
+<style>
+.chat{display:grid;gap:16px;padding:0 8px 8px 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.row q{quotes:none;font-size:17px}
+.row small{color:var(--mute);font-size:13.5px}
+.pill{grid-row:1/3;grid-column:2;white-space:nowrap;font-size:13.5px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--amber) 30%,transparent);color:var(--amberInk);font-weight:600}
+.pill.done{background:color-mix(in srgb,var(--pen) 16%,transparent);color:var(--pen)}
+@media(max-width:560px){.row{grid-template-columns:1fr}.pill{grid-row:auto;grid-column:1;justify-self:start}}
+.hostel{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px)}
+@media(max-width:860px){.hostel{grid-template-columns:1fr}}
+</style>
+<section class="band" id="hostel"><div class="wrap hostel">
+  <div><span class="num">03 / 06 · HostelOps</span>
+    <h2 style="margin:18px 0 22px">Answered <em>in the hostel.</em></h2>
+    <p class="lede">We built this for our Software Engineering course. Students at IIT Jodhpur raise a hostel complaint, the hostel office picks it up, and both sides can see where it stands until it's fixed. You log in with your institute account, so only residents get in.</p>
+    <p style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://hostelops-nine.vercel.app" target="_blank" rel="noopener">Open HostelOps ↗</a><a class="btn" style="background:none;color:var(--ink);border:1px solid var(--line)" href="https://github.com/Arafat-Ahmad-Sheikh/hostelops" target="_blank" rel="noopener">Code ↗</a></p>
+  </div>
+  <div>
+    <p class="num" style="margin:0 0 12px">Example tickets</p>
+    <div class="chat" id="chat"></div>
+  </div>
+</div></section>
 
-    </main>
+<style>
+#drawings{background:#121119;color:#efeae0;overflow:hidden}
+#drawings .lede{color:#b8b4c8}#drawings em{color:var(--amber)}#drawings .num{color:#a7a3b8}
+.pin{--fh:clamp(220px,calc(100svh - 430px),520px);height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;padding:96px 0 28px}
+#drawings h2{font-size:clamp(32px,4.2vw,52px)}
+.dHead{padding:0 max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 64px;align-items:end;margin-bottom:clamp(20px,2.6vw,32px)}
+.dHead .num{grid-column:1/-1}
+.track{display:flex;gap:clamp(18px,2.4vw,32px);padding:0 max(5vw,16px);width:max-content}
+.track{align-items:flex-start}
+.track figure{margin:0;width:calc(var(--fh) * .8);flex:none}
+.track figure:nth-child(even){margin-top:28px}
+.track figure{perspective:900px}.frame{transform-style:preserve-3d;will-change:transform;box-shadow:8px 10px 0 #2c2a3a;background:#f6f3ec;padding:10px;aspect-ratio:4/5;overflow:hidden;border-radius:3px}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transition:filter .6s,transform .8s}
+.track figure:hover img{filter:none;transform:scale(1.04)}
+.track figcaption{padding-top:10px;font-size:15px;line-height:1.35}.track figcaption span{display:block;color:#a7a3b8;font-size:14px}
+.endcard{width:clamp(240px,26vw,360px);flex:none;align-self:center;font:italic clamp(26px,2.6vw,36px)/1.15 "Instrument Serif",serif;color:#cfcbe0}
+.bar{margin:20px max(5vw,16px) 0;height:2px;background:#2c2a3a;position:relative}.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--amber)}
+@media(max-width:760px){.dHead{grid-template-columns:1fr}.dHead .lede{font-size:15px}.pin{--fh:clamp(200px,calc(100svh - 440px),420px);padding-top:90px}.track figure:nth-child(even){margin-top:16px}}
+</style>
+<section id="drawings"><div class="pin" id="pin">
+  <div class="dHead"><span class="num">04 / 06 · Drawings</span>
+    <h2>I like to draw, <em>mostly at night.</em></h2>
+    <p class="lede">Usually with a pencil or whatever blue ballpoint is on my desk, after the day's work is done. Some are from my head, some are fan art. Hover to see the original ink.</p></div>
+  <div class="track" id="track"></div>
+  <div class="bar"><i id="barI"></i></div>
+</div></section>
 
-    <footer>
-        <p>&copy; 2025 Arafat Ahmad Sheikh.</p>
-    </footer>
+<style>
+.ride{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:center}
+.ride p{font-size:clamp(22px,2.6vw,32px);line-height:1.25;letter-spacing:-.015em;margin:14px 0 0}
+.bike{width:100%;max-width:480px;justify-self:end;color:var(--ink)}
+.ground{stroke:var(--line);stroke-dasharray:6 10}
+@media(max-width:760px){.ride{grid-template-columns:1fr}.bike{justify-self:start}}
+</style>
+<section class="band" id="cycling"><div class="wrap ride">
+  <div><span class="num">05 / 06 · Off the desk</span><p>And when I need to get away from the screen <em>and</em> the sketchbook, I go cycling.</p></div>
+  <svg class="bike" id="bike" viewBox="0 0 480 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <line class="ground" x1="0" y1="206" x2="480" y2="206" stroke-width="3"/>
+    <g id="bk">
+      <g transform="translate(110 150)"><g class="wheel"><circle r="54"/><path d="M0-54V54M-54 0H54M-38-38L38 38M38-38L-38 38" stroke-width="2"/></g></g>
+      <g transform="translate(330 150)"><g class="wheel"><circle r="54"/><path d="M0-54V54M-54 0H54M-38-38L38 38M38-38L-38 38" stroke-width="2"/></g></g>
+      <path d="M110 150 L190 150 L290 70 L170 70 L110 150 M190 150 L160 50 M140 50 H185 M290 70 L330 150 M290 70 L282 40 L310 34"/>
+      <circle cx="190" cy="150" r="12" stroke="var(--amber)"/>
+    </g>
+  </svg>
+</div></section>
 
-    <script src="script.js"></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
+<style>
+#contact{background:var(--ink);color:var(--bg)}
+#contact h2{font-size:clamp(48px,9vw,128px);letter-spacing:-.045em;line-height:.92}
+#contact h2 em{color:var(--amber)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:48px}
+.contact a{--edge:var(--amber);border-color:var(--bg)!important;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:72px;padding:0 22px;border-radius:16px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);text-decoration:none;font-size:17px;transition:background .25s,color .25s}
+.contact a:hover{background:var(--amber);color:#151412}
+.contact small{opacity:.7;font-size:13.5px;overflow-wrap:anywhere;display:block}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:72px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--bg) 20%,transparent);font-size:14px;opacity:.75}
+</style>
+<section class="band" id="contact"><div class="wrap">
+  <span class="num" style="color:inherit;opacity:.6">06 / 06 · Get in touch</span>
+  <h2 class="split" style="margin-top:22px">Say <em>hello.</em></h2>
+  <p style="max-width:52ch;opacity:.8;font-size:18px;margin-top:24px">If you want to talk about a project, a problem, or one of the drawings, write to me.</p>
+  <div class="contact">
+    <a class="blk" href="mailto:arafatahmadsheikh@gmail.com"><span>Email<small>arafatahmadsheikh@gmail.com</small></span>↗</a>
+    <a class="blk" href="https://www.linkedin.com/in/arafatahmadsheikh/" target="_blank" rel="noopener"><span>LinkedIn<small>in/arafatahmadsheikh</small></span>↗</a>
+    <a class="blk" href="https://github.com/Arafat-Ahmad-Sheikh" target="_blank" rel="noopener"><span>GitHub<small>Arafat-Ahmad-Sheikh</small></span>↗</a>
+  </div>
+  <div class="foot"><span>© 2026 Arafat Ahmad Sheikh</span><span id="clock">Jodhpur, India</span></div>
+</div></section>
 
-            // --- PORTFOLIO DATA (JSON-like structure) ---
-            // --- Edit your details here! ---
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const pages=[["work","Work"],["journey","AutoShare"],["hostel","HostelOps"],["drawings","Drawings"],["cycling","Cycling"],["contact","Contact"]];
+$('#menuList').innerHTML=pages.map(([id,t],i)=>`<li><a href="#${id}"><span>0${i+1}</span>${t}</a></li>`).join('');
 
-            const educationData = [
-                {
-                    degree: 'Bachelor of Technology, CSE',
-                    institution: 'Indian Institute of Technology, Jodhpur',
-                    period: '2023 - Present',
-                    score: 'CGPA: 8.33/10' // <-- YOUR CGPA HERE
-                },
-                {
-                    degree: 'Senior Secondary (CBSE)',
-                    institution: 'Lucknow Public School',
-                    period: '2022',
-                    score: '94.2%'
-                },
-                {
-                    degree: 'Secondary (CBSE)',
-                    institution: 'Lucknow Public School',
-                    period: '2020',
-                    score: '93.5%'
-                }
-            ];
+const words=["Next.js","<i>pencil</i>","Django","React","TypeScript","<i>ballpoint</i>","PostgreSQL","LangChain","Spring Boot","<i>bicycle</i>","MySQL","C++","Socket.io","<i>sketchbook</i>"];
+const run=`<div aria-hidden="true">${words.map(w=>`<span>${w}</span>`).join('<span>·</span>')}</div>`;
+$('#marq').innerHTML=run+run;
 
-            const projectData = [
-                {
-                    image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=2070', // Placeholder image
-                    title: 'ShadowChat',
-                    description: 'A full-stack MERN chat application featuring real-time messaging, media sharing, and live status updates using Socket.io.',
-                    tags: ['MERN Stack', 'Socket.io', 'Tailwind CSS'],
-                    liveUrl: 'https://shadowchat-iupa.onrender.com/',
-                    codeUrl: 'https://github.com/Luv-valecha/ShadowChat'
-                },
-                {
-                    image: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=2070', // Placeholder image
-                    title: 'Shortest Path Visualizer',
-                    description: "A web application to visualize Dijkstra's and Floyd-Warshall algorithms on a dynamic, interactive grid.",
-                    tags: ['React.js', 'JavaScript', 'CSS', 'Vite'],
-                    liveUrl: '#', // Add live link here
-                    codeUrl: 'https://github.com/Arafat-Ahmad-Sheikh/ShortestPathFinder'  // Add GitHub link here
-                },
-                {
-                    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070', // Placeholder image
-                    title: 'CodeNova',
-                    description: "A collaborative web-based code editor supporting multiple languages (C++, Python, JavaScript) with syntax highlighting, and multi-user editing.",
-                    tags: ['React.js', 'Node.js', 'Socket.io', 'Monaco Editor'],
-                    liveUrl: 'https://codenova-im2o.onrender.com/', // Add live link here when available
-                    codeUrl: 'https://github.com/Arafat-Ahmad-Sheikh/CodeNova'  // Add GitHub link here when available
-                },
-                {
-                    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070', // Placeholder image
-                    title: 'Financial Risk Detection',
-                    description: 'An ML system using various models (Logistic Regression, XGBoost, etc.) to classify financial risk, deployed via a Streamlit interface.',
-                    tags: ['Python', 'Machine Learning', 'Streamlit'],
-                    liveUrl: '#',
-                    codeUrl: 'https://github.com/Arafat-Ahmad-Sheikh/Financial_Risk_Detection'
-                },
-                {
-                    image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2070',
-                    title: 'AutoShare',
-                    description: 'An auto-rickshaw ride-sharing platform built to enable cost-effective commuting for IIT Jodhpur students (~26 km commute), with strict ride validation and access control.',
-                    tags: ['Django', 'Django REST Framework', 'Authentication', 'REST APIs'],
-                    liveUrl: 'https://autoshare-vru5.onrender.com/',
-                    codeUrl: '#'
-                }
-            ];
+const work=[
+ {t:"AutoShare",cat:"Campus",when:"2025",d:"Auto-rickshaw ride sharing for IIT Jodhpur students. 200+ people use it to split the ride to the city.",s:"Django · React · PostgreSQL",l:[["Live","https://autoshare-vru5.onrender.com",1]]},
+ {t:"HostelOps",cat:"Campus",when:"2026",d:"Hostel complaints for IIT Jodhpur. Students report an issue, the hostel office resolves it, everyone sees the status.",s:"Software Engineering course",l:[["Live","https://hostelops-nine.vercel.app",1],["Code","https://github.com/Arafat-Ahmad-Sheikh/hostelops"]]},
+ {t:"Internship at C-DOT",cat:"Bengaluru",when:"Summer 2026",d:"Built a couple of internal web portals that C-DOT teams now use, plus some tooling and SSO along the way.",s:"Next.js · TypeScript · Spring Boot",l:[]},
+ {t:"Meeting Assistant",cat:"AI",when:"2026",d:"Upload a meeting recording and get a summary, plus a chat that answers from what was said. Handles English and Hinglish.",s:"LangChain · Mistral · Whisper",l:[["Code","https://github.com/dheeraj-6904/meetingAssistance"]]},
+ {t:"ShadowChat",cat:"Side project",when:"2025",d:"A real-time chat app with media sharing and a pile of themes.",s:"MERN · Socket.io",l:[["Code","https://github.com/Luv-valecha/ShadowChat"]]},
+ {t:"Financial Risk Detection",cat:"ML",when:"2024",d:"Compared a handful of classifiers on loan data and put the best one in a small Streamlit app.",s:"Scikit-learn · XGBoost",l:[["Code","https://github.com/Arafat-Ahmad-Sheikh/Financial_Risk_Detection"]]}];
+$('#index').innerHTML=work.map((p,i)=>`<article class="item"><span class="num">${String(i+1).padStart(2,'0')}</span><div><h3>${p.t}</h3><div class="meta"><span>${p.cat}</span><span>${p.when}</span><span>${p.s}</span></div></div><p>${p.d}</p><div class="links">${p.l.map(([n,u,live])=>`<a class="blk ${live?'live':''}" style="--d:4px" href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div></article>`).join('');
 
-            const skillsData = [
-                {
-                    category: 'Languages',
-                    skills: 'C, C++, Python, JavaScript'
-                },
-                {
-                    category: 'Tools & Technologies',
-                    skills: 'Git, VS Code, Postman, MongoDB, React.js, Node.js, MySQL'
-                },
-                {
-                    category: 'Other',
-                    skills: 'Problem Solving, Arduino, Data Structures & Algorithms'
-                }
-            ];
+const tickets=[["Wi-Fi keeps dropping on the 2nd floor","Raised by a resident","With hostel office",0],["Water cooler near the stairs isn't cooling","Raised by a resident","In progress",0],["Bathroom tap leaking in wing C","Raised by a resident","Resolved",1]];
+$('#chat').innerHTML=tickets.map(([q,s,p,d])=>`<div class="row blk" style="--d:6px"><q>${q}</q><span class="pill${d?' done':''}">${p}</span><small>${s}</small></div>`).join('');
 
-            const socialLinksData = [
-                {
-                    name: 'GitHub',
-                    url: 'https://github.com/Arafat-Ahmad-Sheikh', // <-- ADD YOUR GITHUB URL
-                    icon: 'fab fa-github'
-                },
-                {
-                    name: 'LinkedIn',
-                    url: 'https://www.linkedin.com/in/Arafat-Ahmad-Sheikh',
-                    icon: 'fab fa-linkedin'
-                },
-                {
-                    name: 'LeetCode',
-                    url: 'https://leetcode.com/u/pRSXBLNWeS/', // <-- ADD YOUR LEETCODE URL
-                    icon: 'fas fa-code'
-                }
-            ];
-            
+const art=[["lantern","Lantern on a branch","Ballpoint"],["eye","An eye made of branches","Ballpoint"],["wasp","Wasp","Pencil"],["clock","Clock and planet","Ballpoint"],["wednesday","Wednesday, fan art","Pencil"],["moonknight","Moon Knight, fan art","Ballpoint"]];
+$('#track').innerHTML=art.map(([f,t,m])=>`<figure><div class="frame"><img src="img/${f}.jpg" alt="${t}, ${m.toLowerCase()} drawing"></div><figcaption>${t}<span>${m}</span></figcaption></figure>`).join('')+`<p class="endcard">More in the sketchbook.</p>`;
 
-            // --- DYNAMIC CONTENT RENDERING ---
-            // --- This code builds the HTML from your data above ---
+const tick=()=>{const t=new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).format(new Date());$('#clock').textContent=`Jodhpur, India · ${t.toUpperCase()} IST`};
+tick();setInterval(tick,30000);
 
-            const educationContainer = document.querySelector('.education-container');
-            educationData.forEach(edu => {
-                const item = document.createElement('div');
-                item.className = 'education-item';
-                let scoreHTML = edu.score ? `<p>${edu.score}</p>` : '';
-                item.innerHTML = `
-                    <h3>${edu.degree}</h3>
-                    <p>${edu.institution}</p>
-                    ${scoreHTML}
-                    <p><em>${edu.period}</em></p>
-                `;
-                educationContainer.appendChild(item);
-            });
+const menu=$('#menu'),mb=$('#menuBtn');let tl=null;
+const setMenu=o=>{mb.setAttribute('aria-expanded',o);
+  if(window.gsap){if(!tl){tl=gsap.timeline({paused:true}).set(menu,{visibility:'visible'}).to(menu,{clipPath:'inset(0 0 0% 0)',duration:.6,ease:'power4.inOut'}).from('#menuList li',{yPercent:60,opacity:0,stagger:.05,duration:.5,ease:'power3.out'},'-=.2')}o?tl.play():tl.reverse()}
+  else{menu.style.visibility=o?'visible':'hidden';menu.style.clipPath=o?'none':''}};
+mb.onclick=()=>setMenu(true);$('#menuClose').onclick=()=>setMenu(false);
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
-            const projectGrid = document.querySelector('.project-grid');
-            projectData.forEach(proj => {
-                if (!proj.title) return; // Skip empty objects
-                const card = document.createElement('div');
-                card.className = 'card';
-                // Note: Using placeholder images. Replace the URLs in the data object.
-                card.innerHTML = `
-                    <img src="${proj.image}" alt="${proj.title} project screenshot" loading="lazy">
-                    <div class="card-content">
-                        <h3>${proj.title}</h3>
-                        <p>${proj.description}</p>
-                        <div class="tags">
-                            ${proj.tags.map(tag => `<span>${tag}</span>`).join('')}
-                        </div>
-                        <div class="project-links">
-                            ${proj.liveUrl && proj.liveUrl !== '#' ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live Demo</a>` : ''}
-                            ${proj.codeUrl && proj.codeUrl !== '#' ? `<a href="${proj.codeUrl}" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View Code</a>` : ''}
-                        </div>
-                    </div>`;
-                projectGrid.appendChild(card);
-            });
+const pre=$('#pre');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!window.gsap||reduce){pre.remove()}
+else{
+  gsap.registerPlugin(ScrollTrigger,MotionPathPlugin);
+  let lenis=null;
+  if(window.Lenis){lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+    document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1){e.preventDefault();lenis.scrollTo(a.getAttribute('href'),{offset:0,duration:1.4})}})}
 
-            const skillsContainer = document.querySelector('.skills-container');
-            skillsData.forEach(skillCat => {
-                const categoryDiv = document.createElement('div');
-                categoryDiv.className = 'skill-category';
-                categoryDiv.innerHTML = `<h3>${skillCat.category}</h3><p>${skillCat.skills}</p>`;
-                skillsContainer.appendChild(categoryDiv);
-            });
+  $$('.split').forEach(el=>{
+    const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.append(p);return}const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.textContent=p;w.append(s);f.append(w)});c.replaceWith(f)}else walk(c)})};walk(el)});
 
-            const socialContainer = document.querySelector('.social-links-container');
-            socialLinksData.forEach(link => {
-                const a = document.createElement('a');
-                a.href = link.url;
-                a.className = 'social-link';
-                a.target = '_blank';
-                a.rel = 'noopener noreferrer';
-                a.innerHTML = `<i class="${link.icon}"></i><span>${link.name}</span>`;
-                socialContainer.appendChild(a);
-            });
+  let seen=false;try{seen=sessionStorage.getItem('seenIntro')==='1';sessionStorage.setItem('seenIntro','1')}catch(e){}
+  const n={v:0};
+  const strokes=$$('#pre svg path:not(#flame)');
+  strokes.forEach(p=>{const l=p.getTotalLength();gsap.set(p,{strokeDasharray:l,strokeDashoffset:l})});
+  const intro=gsap.timeline();
+  if(seen){intro.set(pre,{autoAlpha:0})}
+  else{
+  intro.to(strokes,{strokeDashoffset:0,duration:.55,stagger:.13,ease:'power1.inOut'},0)
+   .to(n,{v:100,duration:strokes.length*.13+.5,ease:'none',onUpdate:()=>$('#preN').textContent=Math.round(n.v)},0)
+   .to('#flame',{opacity:1,duration:.3,ease:'power2.out'})
+   .to('#halo',{opacity:1,scale:1.15,transformOrigin:'50% 50%',duration:.5,ease:'power2.out'},'<')
+   .to('#flame',{scaleY:1.15,transformOrigin:'50% 100%',duration:.12,yoyo:true,repeat:3})
+   .to(pre,{clipPath:'inset(0 0 100% 0)',duration:.9,ease:'power4.inOut'},'+=.1')}
+  intro.from('.slip',{y:-140,rotation:-14,duration:1,ease:'back.out(1.6)'},seen?0:'-=.45')
+   .from('.menuBtn',{y:-60,opacity:0,duration:.6,ease:'power3.out'},'<+.1')
+   .from('#home .w>span',{yPercent:110,duration:1,stagger:.06,ease:'power4.out'},'<')
+   .from('.sun',{scale:.6,opacity:0,duration:1.4,ease:'power3.out'},'<')
+   .from('.heroRow>*',{y:24,opacity:0,stagger:.08,duration:.7,ease:'power3.out'},'-=.8')
+   .add(()=>pre.remove());
 
-            // --- Typewriter Effect ---
-            const typewriterElement = document.getElementById('typewriter-text');
-            const textToType = "3rd year Computer Science Student at IIT Jodhpur";
-            let charIndex = 0;
+  gsap.to('#sun',{yPercent:40,ease:'none',scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:true}});
 
-            function type() {
-                if (charIndex < textToType.length) {
-                    typewriterElement.textContent += textToType.charAt(charIndex);
-                    charIndex++;
-                    setTimeout(type, 100); // Adjust typing speed here (in ms)
-                }
-            }
+  const rv=$('#reveal');rv.innerHTML=rv.textContent.split(' ').map(w=>`<span class="rw">${w}</span>`).join(' ');
+  gsap.to('#reveal .rw',{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#reveal',start:'top 80%',end:'bottom 45%',scrub:true}});
 
-            // Start the effect after a short delay to let the page settle
-            setTimeout(type, 500);
+  const m=$('#marq');gsap.to(m.children,{xPercent:-100,repeat:-1,duration:30,ease:'none'});
 
+  $$('.head h2, #hostel h2, #contact h2.split').forEach(h=>gsap.from(h,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 85%'}}));
+  gsap.from('.item',{y:30,opacity:0,stagger:.08,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'#index',start:'top 80%'}});
+  gsap.from('.row',{y:30,opacity:0,stagger:.15,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'#chat',start:'top 80%'}});
+  gsap.from('#contact h2 .w>span',{yPercent:110,stagger:.08,duration:1,ease:'power4.out',scrollTrigger:{trigger:'#contact',start:'top 70%'}});
 
-            // --- Smooth Scrolling for Navbar Links ---
-            const navLinks = document.querySelectorAll('nav a');
+  const road=$('#road'),len=road.getTotalLength();
+  gsap.set(road,{strokeDasharray:len,strokeDashoffset:len});
+  const km={v:0};
+  const rt=gsap.timeline({scrollTrigger:{trigger:'#routeWrap',start:'top 75%',end:'bottom 45%',scrub:1}});
+  rt.to(road,{strokeDashoffset:0,ease:'none'},0)
+    .to('#auto',{motionPath:{path:'#road',align:'#road',alignOrigin:[.5,.5]},ease:'none'},0)
+    .fromTo(km,{v:0},{v:26,ease:'none',onUpdate:()=>$('#kmN').textContent=Math.round(km.v)},0);
 
-            navLinks.forEach(link => {
-                // Only apply smooth scrolling to internal links (starting with #)
-                if (link.getAttribute('href').startsWith('#')) {
-                    link.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        const targetId = this.getAttribute('href');
-                        const targetElement = document.querySelector(targetId);
-                        if (targetElement) {
-                            targetElement.scrollIntoView({
-                                behavior: 'smooth',
-                                block: 'start'
-                            });
-                        }
-                    });
-                }
-            });
+  {
+    const track=$('#track');
+    const dist=()=>track.scrollWidth-innerWidth;
+    gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#pin',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,onUpdate:s=>gsap.set('#barI',{width:s.progress*100+'%'})}});
+  }
 
-            // --- Fade-in on Scroll Animation ---
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('show');
-                    } else {
-                        // Optional: remove class to re-animate on scroll up
-                        // entry.target.classList.remove('show');
-                    }
-                });
-            });
+  gsap.fromTo('#bk',{x:-260},{x:60,ease:'none',scrollTrigger:{trigger:'#cycling',start:'top bottom',end:'bottom 30%',scrub:1}});
+  $$('.wheel').forEach(w=>gsap.to(w,{rotation:540,svgOrigin:'0 0',ease:'none',scrollTrigger:{trigger:'#cycling',start:'top bottom',end:'bottom 30%',scrub:1}}));
 
-            const hiddenElements = document.querySelectorAll('.hidden');
-            hiddenElements.forEach((el) => observer.observe(el));
-
-        });
-    </script>
+  gsap.from('.cube',{y:-260,opacity:0,rotation:()=>gsap.utils.random(-30,30),stagger:.12,duration:1.1,ease:'bounce.out',delay:seen?.2:3.9});
+  gsap.to('.c4',{y:-18,duration:1.8,yoyo:true,repeat:-1,ease:'sine.inOut'});
+  gsap.to('.c3',{y:-8,duration:2.4,yoyo:true,repeat:-1,ease:'sine.inOut',delay:5});
+  gsap.to('#scene',{rotateY:-36+50,ease:'none',scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:1}});
+  const blocks=$('.blocks'),rx=gsap.quickTo(blocks,'rotationX',{duration:.8,ease:'power3'}),ry=gsap.quickTo(blocks,'rotationY',{duration:.8,ease:'power3'});
+  $('#home').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;rx(-(e.clientY/innerHeight-.5)*14);ry((e.clientX/innerWidth-.5)*22)});
+  $$('.track figure').forEach(f=>{const fr=f.querySelector('.frame');
+    f.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gsap.to(fr,{rotationY:x*16,rotationX:-y*16,boxShadow:`${8-x*14}px ${10-y*14}px 0 #2c2a3a`,duration:.4,ease:'power2.out'})});
+    f.addEventListener('pointerleave',()=>gsap.to(fr,{rotationY:0,rotationX:0,boxShadow:'8px 10px 0 #2c2a3a',duration:.6,ease:'elastic.out(1,.5)'}))});
+  addEventListener('load',()=>ScrollTrigger.refresh());
+}
+}
+</script>
 </body>
 </html>
